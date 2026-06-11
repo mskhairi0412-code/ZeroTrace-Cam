@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — ZeroTrace Cam</title>
+<style>
+  :root {
+    --bg: #070a14;
+    --surface: #111827;
+    --border: rgba(255,255,255,0.07);
+    --cyan: #00e5ff;
+    --magenta: #f72585;
+    --purple: #9b5de5;
+    --green: #00e676;
+    --text: #eef2ff;
+    --text2: #7b8ab8;
+    --text3: #3d4a6b;
+    --grad: linear-gradient(135deg, #00e5ff, #f72585, #9b5de5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    background: rgba(7,10,20,0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(20px);
+  }
+
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-text {
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #00e5ff, #f72585);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    font-size: 0.8rem;
+    color: var(--text3);
+    font-family: ui-monospace, monospace;
+    letter-spacing: 0.06em;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .last-updated {
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    margin-bottom: 40px;
+  }
+
+  /* Summary box */
+  .summary-box {
+    background: rgba(0,230,118,0.06);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+
+  .summary-box h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #00e676;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .summary-item:last-child { margin-bottom: 0; }
+
+  .check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0,230,118,0.15);
+    border: 1px solid rgba(0,230,118,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #00e676;
+  }
+
+  section {
+    margin-bottom: 44px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 22px;
+    background: var(--grad);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  p {
+    color: var(--text2);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  .highlight {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  .highlight-mag { color: var(--magenta); font-weight: 600; }
+  .highlight-green { color: var(--green); font-weight: 600; }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+
+  .data-table th {
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    font-weight: 700;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .data-table td {
+    padding: 10px 14px;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .badge-none {
+    display: inline-block;
+    background: rgba(0,230,118,0.1);
+    color: #00e676;
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    font-family: ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .badge-local {
+    display: inline-block;
+    background: rgba(0,229,255,0.1);
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    font-family: ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  /* Contact box */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-top: 48px;
+  }
+
+  .contact-box h2 { margin-bottom: 10px; }
+
+  .contact-box a {
+    color: var(--cyan);
+    text-decoration: none;
+  }
+  .contact-box a:hover { text-decoration: underline; }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo-text">ZeroTrace Cam</div>
+      <div class="header-sub">io.zerotrace.cam</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-title">Privacy Policy</div>
+  <div class="last-updated">Last updated: January 2026 &nbsp;·&nbsp; Effective immediately</div>
+
+  <!-- TL;DR Summary -->
+  <div class="summary-box">
+    <h2>&#10003; The short version — plain English</h2>
+    <div class="summary-item">
+      <div class="check">✓</div>
+      <span>We collect <strong>zero data</strong> about you. No analytics, no tracking, no telemetry.</span>
+    </div>
+    <div class="summary-item">
+      <div class="check">✓</div>
+      <span>Your photos <strong>never leave your device</strong>. No cloud, no server, no upload.</span>
+    </div>
+    <div class="summary-item">
+      <div class="check">✓</div>
+      <span>Your private key and PIN are <strong>never stored or transmitted</strong> to anyone.</span>
+    </div>
+    <div class="summary-item">
+      <div class="check">✓</div>
+      <span>We have <strong>no account system</strong>. We don't know who you are.</span>
+    </div>
+    <div class="summary-item">
+      <div class="check">✓</div>
+      <span>The app works <strong>fully offline</strong>. No internet required for core features.</span>
+    </div>
+    <div class="summary-item">
+      <div class="check">✓</div>
+      <span>P2P transfers use <strong>one-time keys</strong>. Your private key is never shared.</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>Who we are</h2>
+    <p>ZeroTrace Cam is developed and maintained by ZeroTrace, an independent privacy software project based in Malaysia. Our mission is to build privacy tools that are private by architecture, not policy.</p>
+    <p>App ID: <span class="highlight">io.zerotrace.cam</span></p>
+  </section>
+
+  <section>
+    <h2>Data we collect</h2>
+    <p><span class="highlight-green">We collect nothing.</span> ZeroTrace Cam has no backend server, no database, no analytics SDK, and no data collection of any kind.</p>
+
+    <table class="data-table">
+      <tr>
+        <th>Data type</th>
+        <th>Collected?</th>
+        <th>Where it goes</th>
+      </tr>
+      <tr>
+        <td>Your photos</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>Encrypted on your device only</td>
+      </tr>
+      <tr>
+        <td>Your location / GPS</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>Stripped from photos before encryption</td>
+      </tr>
+      <tr>
+        <td>Your private key</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>Stays in your device memory only</td>
+      </tr>
+      <tr>
+        <td>Your PIN</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>Never stored — used to derive key only</td>
+      </tr>
+      <tr>
+        <td>Device identifiers</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>Not collected</td>
+      </tr>
+      <tr>
+        <td>Usage analytics</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>No analytics SDK installed</td>
+      </tr>
+      <tr>
+        <td>Crash reports</td>
+        <td><span class="badge-none">NEVER</span></td>
+        <td>No crash reporting SDK</td>
+      </tr>
+      <tr>
+        <td>Encrypted photo index</td>
+        <td><span class="badge-local">LOCAL ONLY</span></td>
+        <td>Your device's internal storage only</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>How photos are stored</h2>
+    <p>All photos captured by ZeroTrace Cam are stored in your Android device's private internal storage directory:</p>
+    <p><span class="highlight">/data/data/io.zerotrace.cam/files/vault/</span></p>
+    <p>This directory is:</p>
+    <p>• <strong>Private to this app</strong> — no other app can access it<br>
+       • <strong>Not visible in file managers</strong> — protected by Android sandbox<br>
+       • <strong>Encrypted</strong> — each file is AES-256-GCM ciphertext<br>
+       • <strong>Deleted on uninstall</strong> — Android removes it automatically</p>
+    <p>The original unencrypted photo is purged from memory immediately after encryption. No plaintext ever touches storage.</p>
+  </section>
+
+  <section>
+    <h2>Encryption &amp; security</h2>
+    <p>ZeroTrace Cam uses the following cryptographic methods:</p>
+    <p>• <span class="highlight">AES-256-GCM</span> — encrypts each photo with a unique random IV<br>
+       • <span class="highlight">PBKDF2 / SHA-256</span> — derives encryption keys from your identity (120,000 iterations)<br>
+       • <span class="highlight">Random keypair generation</span> — via Web Crypto API, browser only<br>
+       • <span class="highlight">PIN-wrapped private key</span> — your PIN encrypts your private key before storage<br>
+       • <span class="highlight">One-time transfer keys</span> — P2P transfers use ephemeral AES-256 keys</p>
+    <p>Your private key is encrypted with your PIN and stored locally. Without your PIN, the key cannot be recovered — by you or anyone else, including us.</p>
+  </section>
+
+  <section>
+    <h2>P2P vault transfer</h2>
+    <p>ZeroTrace Cam includes a peer-to-peer photo transfer feature powered by <span class="highlight">PeerJS / WebRTC</span>.</p>
+    <p>When you use P2P transfer:</p>
+    <p>• A <span class="highlight">one-time random AES-256 key</span> is generated for each transfer session<br>
+       • Your photos are <strong>re-encrypted with this temporary key</strong> before sending<br>
+       • The temporary key travels with the data over the WebRTC channel<br>
+       • <strong>Your private key is never shared</strong> with the other peer<br>
+       • The temporary key is destroyed after the transfer</p>
+    <p>PeerJS uses a public signaling server only to establish the connection. <strong>Your photos never pass through the PeerJS server</strong> — they travel directly peer-to-peer via WebRTC.</p>
+    <p>Internet connection is required only for the initial peer discovery (signaling). Once connected, transfer is direct device-to-device.</p>
+  </section>
+
+  <section>
+    <h2>Permissions we request</h2>
+    <table class="data-table">
+      <tr>
+        <th>Permission</th>
+        <th>Why</th>
+      </tr>
+      <tr>
+        <td>CAMERA</td>
+        <td>To capture photos. Required for core functionality.</td>
+      </tr>
+      <tr>
+        <td>INTERNET</td>
+        <td>Only for P2P peer discovery (signaling). Not used for photo upload.</td>
+      </tr>
+    </table>
+    <p>We request <span class="highlight-green">no other permissions</span>. No contacts, no microphone, no external storage, no location.</p>
+  </section>
+
+  <section>
+    <h2>Third-party services</h2>
+    <p>ZeroTrace Cam uses the following third-party service for P2P transfers only:</p>
+    <p>• <span class="highlight">PeerJS</span> (peerjs.com) — WebRTC signaling server for peer discovery. PeerJS sees only your peer ID (a short string derived from your address). It does not see your photos, your private key, or any personal information.</p>
+    <p>No other third-party SDKs, analytics tools, advertising networks, or tracking services are included in this app.</p>
+  </section>
+
+  <section>
+    <h2>Children's privacy</h2>
+    <p>ZeroTrace Cam does not collect any data from anyone, including children under 13. The app has no account system and cannot identify any user by age or any other characteristic.</p>
+  </section>
+
+  <section>
+    <h2>Data retention &amp; deletion</h2>
+    <p>Since we collect no data, there is nothing to retain or delete on our end.</p>
+    <p>Your locally stored encrypted photos can be deleted at any time:</p>
+    <p>• <strong>Per photo</strong> — tap and hold any photo in the vault<br>
+       • <strong>All photos</strong> — Vault → Wipe All<br>
+       • <strong>Everything</strong> — uninstall the app (Android removes all app data)</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If we make changes to this policy, we will update the "Last updated" date above and publish the new version at this URL. Continued use of the app after changes constitutes acceptance of the new policy.</p>
+    <p>Given that we collect no data and have no backend, changes to this policy are unlikely to affect your privacy in any meaningful way.</p>
+  </section>
+
+  <div class="contact-box">
+    <h2>Contact</h2>
+    <p>Questions about this privacy policy?</p>
+    <p style="margin-top:10px">
+      GitHub: <a href="https://github.com/yourusername/zerotrace-cam">github.com/yourusername/zerotrace-cam</a><br>
+      Issues: <a href="https://github.com/yourusername/zerotrace-cam/issues">Open an issue</a>
+    </p>
+  </div>
+</main>
+
+<footer>
+  <span class="footer-grad">ZeroTrace Cam</span> &nbsp;·&nbsp;
+  io.zerotrace.cam &nbsp;·&nbsp;
+  Private by architecture, not policy
+</footer>
+
+</body>
+</html>
