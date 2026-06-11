@@ -1,0 +1,31 @@
+# Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+app/build/
+captures/
+local.properties
+
+# Signing keys — NEVER commit these
+*.jks
+*.keystore
+keystore.properties
+
+# Generated APK/AAB
+*.apk
+*.aab
+app/release/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Sensitive
+secrets.properties
+google-services.json
